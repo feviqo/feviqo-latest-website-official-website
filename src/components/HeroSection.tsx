@@ -147,33 +147,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBookCall, onOpenVide
           >
             Get Started!
           </button>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs sm:text-sm font-semibold text-slate-600">
-            <a
-              href="/dramas"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey) {
-                  e.preventDefault();
-                  window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/dramas' }));
-                }
-              }}
-              className="text-[#16a34a] hover:underline font-bold"
-            >
-              Turkish Drama Episode Guides &amp; Urdu Subtitles &rarr;
-            </a>
-            <span className="text-slate-300 hidden sm:inline">•</span>
-            <a
-              href="/membership"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey) {
-                  e.preventDefault();
-                  window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/membership' }));
-                }
-              }}
-              className="text-slate-700 hover:text-[#16a34a] hover:underline"
-            >
-              Subtitle &amp; Dubbing Updates
-            </a>
-          </div>
         </div>
 
         {/* 

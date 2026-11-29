@@ -21,7 +21,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [topic, setTopic] = useState('Editorial & Episode Guide Feedback');
+  const [topic, setTopic] = useState('Video Editing Studio Services');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -102,7 +102,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
           </h1>
 
           <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl font-medium opacity-90">
-            Reach our editorial desk, advertising partners team, copyright compliance desk, or video production studio directly.
+            Reach our video production studio, white-label agency partnerships team, client support, or legal compliance desk directly.
           </p>
         </div>
       </section>
@@ -186,10 +186,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     onChange={(e) => setTopic(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-500"
                   >
-                    <option value="Editorial & Episode Guide Feedback">Editorial &amp; Episode Guide Feedback</option>
-                    <option value="DMCA / Copyright Inquiry">DMCA / Copyright Inquiry</option>
-                    <option value="Privacy & Advertising Compliance">Privacy &amp; Advertising Compliance</option>
                     <option value="Video Editing Studio Services">Video Editing Studio Services</option>
+                    <option value="White-Label Agency Partnership">White-Label Agency Partnership</option>
+                    <option value="Billing & FEVIQO Flow Support">Billing &amp; FEVIQO Flow Support</option>
+                    <option value="DMCA / Copyright Inquiry">DMCA / Copyright Inquiry</option>
+                    <option value="Privacy & Compliance">Privacy &amp; Compliance</option>
                     <option value="General Support">General Support</option>
                   </select>
                 </div>
@@ -226,7 +227,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-4">
               <h3 className="text-lg font-black text-white">Direct Email Support</h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Prefer to reach us directly via email? Write to our editorial, legal, and studio operations desk anytime:
+                Prefer to reach us directly via email? Write to our video studio operations and client support desk anytime:
               </p>
               <a
                 href="mailto:partner@feviqo.com"

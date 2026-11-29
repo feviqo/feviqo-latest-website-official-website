@@ -2,23 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ChevronDown, 
-  ChevronRight, 
   Menu, 
   X, 
   Sparkles, 
-  Video, 
   Briefcase, 
   TrendingUp,
   FileCheck,
   MessageSquareQuote,
   Lock,
   ShieldCheck,
-  Globe,
 } from 'lucide-react';
 import { FeviqoHeaderLogo } from './FeviqoLogo';
 import { AppRoute } from '../types';
-import { useLanguage } from '../i18n/LanguageContext';
-import { MEMBERSHIP_COPY } from '../i18n/membershipTranslations';
 
 interface NavbarProps {
   onBookCall: () => void;
@@ -35,12 +30,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigateFlow,
   onNavigatePage,
 }) => {
-  const { lang, setLang, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
-  const [dramasOpen, setDramasOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -94,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onNavigatePage('gallery')}
             className="px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-white/15 transition cursor-pointer text-white font-medium whitespace-nowrap shrink-0"
           >
-            {t(MEMBERSHIP_COPY.nav.work)}
+            Work
           </button>
 
           {/* Solutions Dropdown */}
@@ -197,22 +190,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <div className="text-slate-300 text-xs mt-0.5">Timestamped client revisions &amp; seamless asset management.</div>
                     </div>
                   </button>
-
-                  <button 
-                    onClick={() => { onNavigatePage('turkish-drama'); setServicesOpen(false); }}
-                    className="w-full text-left p-3 rounded-xl hover:bg-white/15 flex items-start gap-3 transition group cursor-pointer border-t border-white/10 mt-1 pt-2.5"
-                  >
-                    <div className="p-2 rounded-xl bg-white/10 text-emerald-400 border border-white/10 group-hover:bg-white/20 transition shadow-inner">
-                      <Globe className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                        <span>Turkish TV Licensing</span>
-                        <span className="px-1.5 py-0.2 rounded bg-emerald-500 text-slate-950 text-[9px] font-black">B2B</span>
-                      </div>
-                      <div className="text-slate-300 text-xs mt-0.5">Urdu dubbing &amp; authorized digital distribution in Pakistan.</div>
-                    </div>
-                  </button>
                 </div>
               </div>
             )}
@@ -262,177 +239,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Turkish Dramas Dropdown - Dynamically switches between active series hubs */}
-          <div 
-            className="relative"
-            onMouseEnter={() => setDramasOpen(true)}
-            onMouseLeave={() => setDramasOpen(false)}
-          >
-            <a
-              href="/dramas"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey) {
-                  e.preventDefault();
-                  onNavigatePage('dramas');
-                }
-              }}
-              className="flex items-center gap-1 px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 transition cursor-pointer text-white font-medium hover:text-emerald-300 whitespace-nowrap shrink-0"
-            >
-              <span>{t(MEMBERSHIP_COPY.nav.dramas)}</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform text-slate-300 ${dramasOpen ? 'rotate-180 text-white' : ''}`} />
-            </a>
-
-            {dramasOpen && (
-              <div className="absolute top-full right-0 w-80 bg-slate-900/60 backdrop-blur-3xl border border-white/20 rounded-2xl p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.5)] animate-in fade-in slide-in-from-top-1 duration-150 z-50 text-white ring-1 ring-white/10">
-                <div className="space-y-1">
-                  <a 
-                    href="/mehmed-fetihler-sultani"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigatePage('mehmed-fetihler-sultani' as any);
-                      setDramasOpen(false);
-                      if (typeof window !== 'undefined' && window.history) {
-                        window.history.pushState({}, '', '/mehmed-fetihler-sultani');
-                      }
-                    }}
-                    className="w-full text-left p-3 rounded-xl hover:bg-white/15 flex items-start gap-3 transition group cursor-pointer border border-transparent hover:border-white/15"
-                  >
-                    <div className="p-2 rounded-xl bg-white/10 text-emerald-400 border border-white/10 group-hover:bg-white/20 transition shadow-inner">
-                      <Globe className="w-4 h-4 text-emerald-400" />
-                    </div>
-                    <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                        <span>Mehmed: Fetihler Sultanı</span>
-                        <span className="px-1.5 py-0.2 rounded bg-emerald-500 text-slate-950 text-[9px] font-black uppercase">GUIDE</span>
-                      </div>
-                      <div className="text-slate-300 text-xs mt-0.5">Episode Summary &amp; Notes · Season 4 Urdu Subtitles.</div>
-                    </div>
-                  </a>
-
-                  <button 
-                    onClick={() => {
-                      onNavigatePage('teskilat-urdu');
-                      window.dispatchEvent(new Event('teskilat-overview'));
-                      try { window.history.pushState({ route: 'teskilat-urdu' }, '', '/teskilat'); } catch {}
-                      setDramasOpen(false);
-                    }}
-                    className="w-full text-left p-3 rounded-xl hover:bg-white/15 flex items-start gap-3 transition group cursor-pointer border border-transparent hover:border-white/15"
-                  >
-                    <div className="p-2 rounded-xl bg-white/10 text-emerald-400 border border-white/10 group-hover:bg-white/20 transition shadow-inner">
-                      <Globe className="w-4 h-4 text-emerald-400" />
-                    </div>
-                    <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider">Teşkilat (Season 7)</div>
-                      <div className="text-slate-300 text-xs mt-0.5">Episode Summary &amp; Notes · Urdu Subtitle &amp; Dubbing Updates.</div>
-                    </div>
-                  </button>
-
-                  <button 
-                    onClick={() => {
-                      onNavigatePage('gunesin-dogdugu-yer' as any);
-                      setDramasOpen(false);
-                    }}
-                    className="w-full text-left p-3 rounded-xl hover:bg-white/15 flex items-start gap-3 transition group cursor-pointer border border-transparent hover:border-white/15"
-                  >
-                    <div className="p-2 rounded-xl bg-white/10 text-emerald-400 border border-white/10 group-hover:bg-white/20 transition shadow-inner">
-                      <Globe className="w-4 h-4 text-emerald-400" />
-                    </div>
-                    <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider">Güneşin Doğduğu Yer</div>
-                      <div className="text-slate-300 text-xs mt-0.5">Episode Guides &amp; Urdu Subtitle Updates.</div>
-                    </div>
-                  </button>
-
-                  <button 
-                    onClick={() => {
-                      onNavigatePage('yeralti');
-                      setDramasOpen(false);
-                    }}
-                    className="w-full text-left p-3 rounded-xl hover:bg-white/15 flex items-start gap-3 transition group cursor-pointer border border-transparent hover:border-white/15"
-                  >
-                    <div className="p-2 rounded-xl bg-white/10 text-emerald-400 border border-white/10 group-hover:bg-white/20 transition shadow-inner">
-                      <Globe className="w-4 h-4 text-emerald-400" />
-                    </div>
-                    <div>
-                      <div className="text-white text-xs font-bold uppercase tracking-wider">Yeraltı (جرائم کی دنیا)</div>
-                      <div className="text-slate-300 text-xs mt-0.5">Subtitle &amp; Dubbing Updates · Episode Summary &amp; Notes.</div>
-                    </div>
-                  </button>
-
-                  <a 
-                    href="/dramas"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigatePage('dramas');
-                      setDramasOpen(false);
-                    }}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-white/10 flex items-center gap-2.5 transition group cursor-pointer text-slate-300 hover:text-white"
-                  >
-                    <Globe className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-xs font-semibold">Turkish Drama Episode Guides &amp; Urdu Subtitles</span>
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Direct crawlable Membership link in always-visible top nav */}
-          <a
-            href="/membership"
-            onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey) {
-                e.preventDefault();
-                onNavigatePage('membership');
-              }
-            }}
-            className="px-2 xl:px-3 py-1.5 rounded-full hover:bg-white/15 transition cursor-pointer text-emerald-300 hover:text-white font-semibold whitespace-nowrap shrink-0"
-          >
-            {t(MEMBERSHIP_COPY.nav.membership)}
-          </a>
         </nav>
 
         {/* Right CTA & Access */}
         <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
-          {/* Global EN | اردو Switcher */}
-          <div
-            role="group"
-            aria-label="Language switcher"
-            className="inline-flex items-center rounded-full bg-white/10 border border-white/25 p-0.5 shrink-0"
-          >
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`px-2 py-1 rounded-full text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
-                lang === 'en'
-                  ? 'bg-[#22C55E] text-slate-950'
-                  : 'text-white/85 hover:text-white'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('ur')}
-              aria-pressed={lang === 'ur'}
-              className={`px-2 py-1 rounded-full text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
-                lang === 'ur'
-                  ? 'bg-[#22C55E] text-slate-950'
-                  : 'text-white/85 hover:text-white'
-              }`}
-            >
-              اردو
-            </button>
-          </div>
-
-          {/* Desktop About Us in the Corner */}
+          {/* Desktop About Us */}
           <button 
             onClick={() => onNavigatePage('about')}
             className="hidden lg:inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-semibold text-white/90 hover:bg-white/15 hover:text-emerald-300 transition cursor-pointer whitespace-nowrap shrink-0"
             title="About FEVIQO"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>{t(MEMBERSHIP_COPY.nav.about)}</span>
+            <span>About</span>
           </button>
 
           {/* Client Portal Login */}
@@ -442,22 +260,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Login to FEVIQO Flow"
           >
             <Lock className="w-3.5 h-3.5 text-emerald-300" />
-            <span>{t(MEMBERSHIP_COPY.nav.login)}</span>
+            <span>Login</span>
           </button>
-
-          {/* Mobile-visible direct crawlable Membership link (for mobile visitors & mobile-first Googlebot) */}
-          <a
-            href="/membership"
-            onClick={(e) => {
-              if (!e.metaKey && !e.ctrlKey) {
-                e.preventDefault();
-                onNavigatePage('membership');
-              }
-            }}
-            className="lg:hidden px-2 sm:px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold transition whitespace-nowrap shrink-0"
-          >
-            {t(MEMBERSHIP_COPY.nav.membership)}
-          </a>
 
           {/* Primary Action */}
           <button
@@ -465,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="nav-start-project-btn"
             className="inline-flex items-center justify-center bg-[#22C55E] hover:bg-[#16a34a] text-slate-950 font-black px-2.5 sm:px-4 xl:px-4.5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs tracking-wide uppercase transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg hover:-translate-y-0.5 whitespace-nowrap shrink-0"
           >
-            {t(MEMBERSHIP_COPY.nav.startProject)}
+            Start a Project
           </button>
 
           {/* Mobile menu toggle */}
@@ -490,32 +294,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="lg:hidden absolute top-full left-0 right-0 bg-gradient-to-b from-[#032415] via-[#064e3b] to-[#032415] border-b border-[#064e3b] px-5 sm:px-6 py-5 space-y-4 shadow-2xl text-white max-h-[80vh] overflow-y-auto z-50 backdrop-blur-2xl ring-1 ring-emerald-500/20"
           >
             <div className="space-y-1">
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 border border-white/10 mb-2">
-                <span className="text-xs font-semibold text-emerald-200">
-                  {lang === 'ur' ? 'زبان منتخب کریں' : 'Language'}
-                </span>
-                <div className="inline-flex items-center rounded-full bg-white/10 border border-white/25 p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setLang('en')}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                      lang === 'en' ? 'bg-[#22C55E] text-slate-950' : 'text-white'
-                    }`}
-                  >
-                    EN
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLang('ur')}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                      lang === 'ur' ? 'bg-[#22C55E] text-slate-950' : 'text-white'
-                    }`}
-                  >
-                    اردو
-                  </button>
-                </div>
-              </div>
-
               <button 
                 onClick={() => { onNavigatePricing(); setMobileMenuOpen(false); }}
                 className="w-full text-left py-2.5 px-3 rounded-xl hover:bg-white/10 font-bold flex items-center justify-between text-white cursor-pointer"
@@ -588,82 +366,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
                 <span>About Us & Executive Leadership</span>
-              </button>
-
-              {/* Turkish Drama Episode Guides & Urdu Subtitles placed in mobile menu */}
-              <div className="border-t border-[#064e3b] pt-3.5 mt-3.5 space-y-1.5">
-                <div className="px-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">Turkish Drama Episode Guides &amp; Urdu Subtitles</div>
-                
-                <a 
-                  href="/mehmed-fetihler-sultani"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePage('mehmed-fetihler-sultani' as any);
-                    setMobileMenuOpen(false);
-                    if (typeof window !== 'undefined' && window.history) {
-                      window.history.pushState({}, '', '/mehmed-fetihler-sultani');
-                    }
-                  }}
-                  className="w-full text-left py-2.5 px-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 font-extrabold cursor-pointer text-emerald-300 flex items-center justify-between border border-emerald-500/10"
-                >
-                  <span>Mehmed: Fetihler Sultanı</span>
-                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">GUIDE</span>
-                </a>
-                
-                <button 
-                  onClick={() => {
-                    onNavigatePage('teskilat-urdu');
-                    window.dispatchEvent(new Event('teskilat-overview'));
-                    try { window.history.pushState({ route: 'teskilat-urdu' }, '', '/teskilat'); } catch {}
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left py-2.5 px-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 font-extrabold cursor-pointer text-emerald-300 flex items-center justify-between border border-emerald-500/10"
-                >
-                  <span>Teşkilat (Season 7)</span>
-                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">NOTES</span>
-                </button>
-
-                <button 
-                  onClick={() => {
-                    onNavigatePage('gunesin-dogdugu-yer' as any);
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left py-2.5 px-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 font-extrabold cursor-pointer text-emerald-300 flex items-center justify-between border border-emerald-500/10"
-                >
-                  <span>Güneşin Doğduğu Yer</span>
-                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">SUBTITLES</span>
-                </button>
-
-                <button 
-                  onClick={() => {
-                    onNavigatePage('yeralti');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left py-2.5 px-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 font-extrabold cursor-pointer text-emerald-300 flex items-center justify-between border border-emerald-500/10"
-                >
-                  <span>Yeraltı (جرائم کی دنیا)</span>
-                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500 text-slate-950 font-black">UPDATES</span>
-                </button>
-
-                <button 
-                  onClick={() => {
-                    onNavigatePage('dramas');
-                    setMobileMenuOpen(false);
-                  }}
-                  className="w-full text-left py-2 px-3 rounded-xl hover:bg-white/5 font-semibold cursor-pointer text-slate-300 flex items-center justify-between text-xs"
-                >
-                  <span>Turkish Drama Episode Guides &amp; Urdu Subtitles</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                </button>
-              </div>
-
-              {/* Turkish TV Licensing placed in the end on phone */}
-              <button 
-                onClick={() => { onNavigatePage('turkish-drama'); setMobileMenuOpen(false); }}
-                className="w-full text-left py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 font-bold cursor-pointer text-[#22C55E] flex items-center justify-between border border-emerald-500/20"
-              >
-                <span>Turkish TV Licensing (Pakistan)</span>
-                <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">B2B</span>
               </button>
             </div>
 

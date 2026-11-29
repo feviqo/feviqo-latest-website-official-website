@@ -175,13 +175,13 @@ export const TermsPage: React.FC<TermsPageProps> = ({
           </p>
         </section>
 
-        {/* Section 7: Editorial Content, Third-Party Links & Advertising */}
+        {/* Section 7: Third-Party Services, External Links & Advertising */}
         <section className="space-y-4">
           <h2 className="text-2xl font-black text-slate-900 border-b border-slate-200 pb-2">
-            7. Editorial Information, Third-Party Services &amp; Advertising
+            7. Third-Party Services, External Links &amp; Advertising
           </h2>
           <p>
-            In addition to FEVIQO&rsquo;s video production services, <strong>feviqo.com</strong> publishes independent Turkish drama news, episode guides, story summaries, cast profiles, and fan reviews for informational purposes only. FEVIQO does not host or distribute copyrighted television broadcasts. For copyright inquiries, please review our{' '}
+            <strong>feviqo.com</strong> exclusively operates as FEVIQO&rsquo;s video editing and creative services agency website. For intellectual property or copyright inquiries regarding any portfolio material or website asset, please review our{' '}
             <a
               href="/dmca"
               onClick={(e) => {
@@ -194,7 +194,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             </a>.
           </p>
           <p>
-            Our website (<strong>feviqo.com</strong>) displays advertisements served by third-party advertising partners including <strong>Monetag</strong> and <strong>Google AdSense</strong>, and may include links to external websites. FEVIQO is not responsible for the content, privacy practices, or policies of third-party websites or advertising providers. Please review our{' '}
+            Our website (<strong>feviqo.com</strong>) may display advertisements served by third-party advertising partners and may include links to external websites. FEVIQO is not responsible for the content, privacy practices, or policies of external websites or third-party providers. Please review our{' '}
             <a
               href="/privacy-policy"
               onClick={(e) => {
@@ -222,7 +222,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             Email: <a href="mailto:partner@feviqo.com" className="underline">partner@feviqo.com</a>
           </div>
           <p className="text-xs text-slate-400 pt-2">
-            FEVIQO Ltd. &bull; Editorial Portal &amp; Creative Video Studio &bull;{' '}
+            FEVIQO Ltd. &bull; Professional Video Editing &amp; Creative Agency &bull;{' '}
             <a
               href="/contact"
               onClick={(e) => {

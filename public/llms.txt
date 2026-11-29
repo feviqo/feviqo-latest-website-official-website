@@ -1,6 +1,6 @@
 # FEVIQO
 
-> FEVIQO is a premier unlimited video editing agency and creative post-production studio providing dedicated video editors, 24–48h turnaround, and Turkish drama Urdu subtitle streaming portals.
+> FEVIQO is a premier unlimited video editing agency and creative post-production studio providing dedicated video editors, performance ad creatives, and 24–48h turnaround for brands, creators, and marketing agencies.
 
 ## Core Navigation & Services
 
@@ -11,18 +11,11 @@
 - [Agencies](https://feviqo.com/agencies): Scalable white-label video editing pods for marketing agencies and growth teams.
 - [Business & Brands](https://feviqo.com/business): Direct-response performance video ads, VSLs, and product launch assets.
 - [Video Showcase](https://feviqo.com/gallery): Filterable video portfolio and showreel showcase across short-form and long-form formats.
+- [Case Studies](https://feviqo.com/case-studies): Verified client growth and performance results from FEVIQO video editing pods.
+- [Testimonials](https://feviqo.com/testimonials): Reviews from creators, founders, and agency partners.
 - [Book a Strategy Call](https://feviqo.com/booking): 1-on-1 creative strategy and onboarding consultation.
 - [About FEVIQO](https://feviqo.com/about): Agency leadership, creative directors, and company background.
-
-## Turkish Drama Portals
-
-- [Turkish Dramas Directory](https://feviqo.com/dramas): Comprehensive streaming index of premium Turkish television series with Urdu subtitles.
-- [Mehmed: Fetihler Sultanı](https://feviqo.com/mehmed-fetihler-sultani): Historical drama series detailing Sultan Mehmed II's conquests with high-definition Urdu subtitles.
-- [Mehmed Episode 89](https://feviqo.com/mehmed-fetihler-sultani/episode-89): Official streaming page for Episode 89 (Bolum 89) in 1080p HD.
-- [Teşkilat Season 7](https://feviqo.com/teskilat): Turkish espionage and intelligence agency action series with Urdu subtitles.
-- [Teşkilat Episode 189](https://feviqo.com/teskilat/episode-189): Official streaming portal for Episode 189 (Bolum 189).
-- [Güneşin Doğduğu Yer](https://feviqo.com/gunesin-dogdugu-yer): Emotional family drama portal with Urdu subtitles.
-- [FEVIQO Premium Membership](https://feviqo.com/membership): Subscription plans (PKR & USD) to unlock Urdu-dubbed Turkish dramas including Teşkilat, Mehmed, and Güneşin Doğduğu Yer.
+- [Contact Us](https://feviqo.com/contact): Direct contact form and studio support details.
 
 ## Machine-Readable Resources
 

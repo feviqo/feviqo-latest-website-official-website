@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { AppRoute } from '../types';
 
 interface SolutionsSwitcherProps {
-  activeTab: 'creators' | 'business' | 'agencies' | 'turkish-drama' | 'turkish';
+  activeTab: 'creators' | 'business' | 'agencies';
   onSelectTab: (tab: AppRoute) => void;
 }
 
@@ -22,7 +22,7 @@ export const SolutionsSwitcher: React.FC<SolutionsSwitcherProps> = ({ activeTab,
         className="inline-flex p-1.5 rounded-full bg-slate-100 border border-slate-200/80 relative shadow-inner flex-wrap justify-center gap-1"
       >
         {TABS.map((tab) => {
-          const isActive = activeTab === tab.id || (activeTab === 'turkish' && tab.id === 'turkish-drama');
+          const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}

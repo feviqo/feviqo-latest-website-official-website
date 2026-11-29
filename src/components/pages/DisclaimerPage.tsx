@@ -66,48 +66,48 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({
 
       {/* Main Content */}
       <main className="flex-1 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-left space-y-10 text-slate-700 leading-relaxed text-sm sm:text-base">
-        {/* Core Portal Statement */}
+        {/* Core Agency Statement */}
         <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-2.5">
           <h2 className="text-lg font-bold text-emerald-950 flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#22C55E]" />
-            <span>Editorial Review, Translation &amp; Fan Community Portal</span>
+            <span>Dedicated Video Editing &amp; Creative Services Agency</span>
           </h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong>feviqo.com</strong> operates as an independent <strong>editorial review, translation, episode guide, and fan community portal</strong> alongside FEVIQO&rsquo;s creative video production studio. <strong>feviqo.com does not host, upload, store, or distribute copyrighted television broadcasts on its servers.</strong> All Turkish drama episode guides, Urdu/English story summaries, cast profiles, trailer breakdowns, and subtitle &amp; dubbing updates published on this website are provided strictly for informational, commentary, and fan-discussion purposes.
+            <strong>feviqo.com</strong> operates exclusively as FEVIQO&rsquo;s professional video editing, post-production, and creative services agency website. All portfolio reels, client case studies, pricing guides, and production descriptions published on this domain are provided for general informational and commercial purposes.
           </p>
         </div>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-black text-slate-900 border-b border-slate-200 pb-2">
-            1. No Hosting of Copyrighted Broadcasts
+            1. Portfolio Results &amp; Performance Disclaimer
           </h2>
           <p>
-            FEVIQO does not claim ownership over any third-party television series, broadcast footage, network logos, promotional stills, or character trademarks referenced in our Turkish drama coverage (including TRT 1, ATV, NOW, and other international broadcasters). All copyrights and trademarks remain the sole property of their respective production houses, broadcasters, and rights holders.
+            Metrics, view counts, retention benchmarks, and return-on-investment examples shown in FEVIQO case studies reflect historical client outcomes and do not guarantee identical results for every channel, campaign, or business. Video performance depends on creative strategy, audience targeting, distribution, and market conditions.
           </p>
           <p>
-            Whenever third-party media embeds, trailers, or external references appear across the web, they are hosted on independent third-party platforms outside FEVIQO&rsquo;s server infrastructure. Viewers are encouraged to watch official broadcasts through authorized networks and licensed streaming services in their region.
+            All client brand names, logos, and trademarks displayed on <strong>feviqo.com</strong> remain the property of their respective owners and are used solely to showcase completed post-production work.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-2xl font-black text-slate-900 border-b border-slate-200 pb-2">
-            2. Accuracy of Editorial Content &amp; Schedules
+            2. Accuracy of Pricing, Turnarounds &amp; Service Information
           </h2>
           <p>
-            While our editorial team works carefully to verify episode release dates, cast listings, Urdu subtitle &amp; dubbing schedules, and plot summaries, broadcast schedules and production details may change without prior notice. All editorial articles, reviews, and community posts on <strong>feviqo.com</strong> are provided &ldquo;as is&rdquo; for general informational and entertainment purposes without warranty of completeness or accuracy.
+            While we keep plan rates, turnaround estimates (24–48 hours), and feature descriptions on <strong>feviqo.com</strong> up to date, service packages and availability may change without prior notice. Final deliverables, timelines, and commercial terms are governed by your active subscription or signed client agreement.
           </p>
         </section>
 
         <section className="space-y-4 p-6 bg-slate-50 rounded-2xl border border-slate-200">
           <h2 className="text-2xl font-black text-slate-900 border-b border-slate-200 pb-2 flex items-center gap-2">
             <Globe className="w-6 h-6 text-[#22C55E]" />
-            <span>3. Advertising, Cookies &amp; External Links</span>
+            <span>3. External Links, Platform Separation &amp; Advertising</span>
           </h2>
           <p className="text-slate-700">
-            <strong>feviqo.com</strong> may display advertisements served by third-party advertising partners (including <strong>Monetag</strong> and <strong>Google AdSense</strong>) and may contain links to external websites or official broadcaster pages. FEVIQO does not endorse, control, or assume responsibility for the content, privacy practices, or availability of third-party websites or external advertising destinations.
+            <strong>feviqo.com</strong> may contain links to external platforms, social channels, or third-party services, and may display advertisements served by third-party advertising partners. FEVIQO does not host third-party television broadcasts on <strong>feviqo.com</strong> and is not responsible for the content or privacy practices of external websites.
           </p>
           <p className="text-sm text-slate-600">
-            To learn more about how third-party advertising partners use cookies and web beacons—and how you can opt out—please review our{' '}
+            To learn more about how cookies and third-party partners operate—and how you can opt out—please review our{' '}
             <a
               href="/privacy-policy"
               onClick={(e) => {
@@ -124,10 +124,10 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({
 
         <section className="space-y-4">
           <h2 className="text-2xl font-black text-slate-900 border-b border-slate-200 pb-2">
-            4. Fair Use, Translation &amp; Rights-Holder Takedowns
+            4. Intellectual Property &amp; Takedown Requests
           </h2>
           <p>
-            Original commentary, critical episode reviews, cast analysis, and written translations on <strong>feviqo.com</strong> are created for educational, journalistic, and fan-review purposes. If you are a copyright owner or authorized representative and wish to request the review or immediate removal of any reference, promotional image, or link, please follow our{' '}
+            If you are a copyright owner or authorized representative and wish to request review or removal of any portfolio item, brand mark, or reference on <strong>feviqo.com</strong>, please follow our{' '}
             <a
               href="/dmca"
               onClick={(e) => {
@@ -149,7 +149,7 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({
             <span>Questions or Compliance Notices?</span>
           </h2>
           <p className="text-slate-300 text-sm">
-            For editorial inquiries, licensing partnerships, or copyright/DMCA takedown requests, contact our compliance desk directly:
+            For agency partnerships, client inquiries, or copyright/DMCA notices, contact our compliance desk directly:
           </p>
           <div className="text-sm font-bold text-emerald-400 flex items-center gap-2">
             <Mail className="w-4 h-4" />

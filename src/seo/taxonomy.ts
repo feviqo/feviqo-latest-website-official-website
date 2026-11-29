@@ -243,22 +243,6 @@ export const GLOBAL_KEYWORD_TAXONOMY: Record<string, string[]> = {
     "video editing agency Europe",
     "video editing Pakistan",
     "video editing agency Pakistan"
-  ],
-  TURKISH_DRAMA: [
-    "teskilat urdu",
-    "teskilat urdu subtitles",
-    "watch teskilat urdu",
-    "teskilat urdu series",
-    "Teskilat Season 7",
-    "Teskilat Episode 186",
-    "Teskilat Season 7 Urdu Subtitles",
-    "Teskilat Episode 186 Urdu",
-    "Teskilat Season 7 Episode 186 Urdu Subtitles",
-    "تشکیلات سیزن 7",
-    "تشکیلات سیزن 7 قسط 186",
-    "تشکیلات سیزن 7 اردو ترجمہ",
-    "Teskilat Urdu Portal",
-    "Urdu Dubbing B2B Distribution"
   ]
 };
 

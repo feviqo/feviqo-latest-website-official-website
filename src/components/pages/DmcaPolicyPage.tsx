@@ -66,14 +66,14 @@ export const DmcaPolicyPage: React.FC<DmcaPolicyPageProps> = ({
 
       {/* Main Content */}
       <main className="flex-1 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-left space-y-10 text-slate-700 leading-relaxed text-sm sm:text-base">
-        {/* Fan Review & Editorial Portal Statement */}
+        {/* Agency & Intellectual Property Statement */}
         <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-2">
           <h2 className="text-lg font-bold text-emerald-950 flex items-center gap-2">
             <CheckCircle2 className="w-5 h-5 text-[#22C55E]" />
-            <span>Independent Fan Review &amp; Information Portal</span>
+            <span>Creative Video Editing Agency &amp; Copyright Compliance</span>
           </h2>
           <p className="text-sm text-slate-700">
-            <strong>feviqo.com</strong> operates an independent editorial news, episode guide, cast directory, and fan review portal alongside FEVIQO&rsquo;s original video production studio. <strong>feviqo.com does not host, upload, store, or distribute copyrighted television episodes, movies, or full broadcast video files on its servers.</strong> All Turkish television drama titles, character names, trademarks, and promotional artwork belong exclusively to their respective networks, studios, and copyright owners.
+            <strong>feviqo.com</strong> operates exclusively as FEVIQO&rsquo;s professional video editing and creative services agency website. <strong>feviqo.com does not host, upload, store, or distribute copyrighted television episodes, movies, or broadcast streams.</strong> All third-party brand logos, client footage, and trademarks referenced in portfolio showcases remain the property of their respective owners.
           </p>
         </div>
 
@@ -82,10 +82,10 @@ export const DmcaPolicyPage: React.FC<DmcaPolicyPageProps> = ({
             1. Respect for Intellectual Property
           </h2>
           <p>
-            FEVIQO respects the intellectual property rights of content creators, television broadcasters, production companies, and rights holders worldwide in accordance with the Digital Millennium Copyright Act (17 U.S.C. &sect; 512) and applicable international copyright laws.
+            FEVIQO respects the intellectual property rights of creators, brands, production companies, and rights holders worldwide in accordance with the Digital Millennium Copyright Act (17 U.S.C. &sect; 512) and applicable international copyright laws.
           </p>
           <p>
-            Our Turkish drama pages consist strictly of original editorial commentary, written episode recaps, cast and character reference profiles, release date guides, trailer critiques, and reader discussions created for informational and review purposes.
+            Portfolio showcases, case studies, and promotional reels featured on <strong>feviqo.com</strong> represent original editing work produced for clients or agency demonstrations. Any rights holder who believes material displayed on this domain infringes their copyright may submit a takedown request below.
           </p>
         </section>
 

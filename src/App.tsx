@@ -19,7 +19,7 @@ import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
 
-// Synchronous critical routes for instant zero-wait boot on / and /membership/*
+// Synchronous critical routes for instant zero-wait boot
 import { VideoModal } from './components/VideoModal';
 import { BookCallModal } from './components/BookCallModal';
 import { PricingPage } from './components/PricingPage';
@@ -32,34 +32,19 @@ import { TestimonialsPage } from './components/pages/TestimonialsPage';
 import { CaseStudiesPage } from './components/pages/CaseStudiesPage';
 import { UnlimitedEditingPage } from './components/pages/UnlimitedEditingPage';
 import { PlatformOverviewPage } from './components/pages/PlatformOverviewPage';
-import { TurkishDramaPage } from './components/pages/TurkishDramaPage';
-import { TeskilatDramaPage } from './components/pages/TeskilatDramaPage';
-import { GunesinDramaPage } from './components/pages/GunesinDramaPage';
-import { MehmedDramaPage } from './components/pages/MehmedDramaPage';
-import { YeraltiDramaPage } from './components/pages/YeraltiDramaPage';
-import { DramasPage } from './components/pages/DramasPage';
 import { AboutUsPage } from './components/pages/AboutUsPage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
 import { TermsPage } from './components/pages/TermsPage';
 import { DmcaPolicyPage } from './components/pages/DmcaPolicyPage';
 import { DisclaimerPage } from './components/pages/DisclaimerPage';
 import { ContactPage } from './components/pages/ContactPage';
-import { MembershipPage } from './components/pages/MembershipPage';
-import { GlobalPhoneCompletionGuard } from './components/membership/GlobalPhoneCompletionGuard';
-import { LanguageProvider } from './i18n/LanguageContext';
+import { DramaPlatformMovedPage } from './components/pages/DramaPlatformMovedPage';
 
 import { getSEOConfigForPath } from './seo/seoStore';
 import { AppRoute, PreselectedPlan } from './types';
 import { initializeAssetSync } from './services/assetService';
 import { findVideoItem } from './data/videoRegistry';
 import SEOHead from './seo/SEOHead';
-import { testFirestoreConnection } from './firebase';
-import {
-  setStoredReferralCode,
-  setStoredReferralPartnerMeta,
-  trackReferralCampaignVisit,
-  extractReferralSlugFromLocation,
-} from './services/membershipService';
 
 function lazyWithRetry<T extends ComponentType<any>>(
   importer: () => Promise<{ default: T }>
@@ -87,76 +72,101 @@ function lazyWithRetry<T extends ComponentType<any>>(
 const FeviqoFlowApp = lazyWithRetry(() =>
   import('./components/FeviqoFlowApp').then((m) => ({ default: m.FeviqoFlowApp }))
 );
-const MembershipAdminPage = lazyWithRetry(() =>
-  import('./components/pages/MembershipAdminPage').then((m) => ({ default: m.MembershipAdminPage }))
-);
-const AdminAutomationPage = lazyWithRetry(() =>
-  import('./components/pages/AdminAutomationPage').then((m) => ({ default: m.AdminAutomationPage }))
-);
-const AdminWhatsAppCenterPage = lazyWithRetry(() =>
-  import('./components/pages/AdminWhatsAppCenterPage').then((m) => ({ default: m.AdminWhatsAppCenterPage }))
-);
-const AdminAutomationLeadsPage = lazyWithRetry(() =>
-  import('./components/pages/AdminAutomationLeadsPage').then((m) => ({ default: m.AdminAutomationLeadsPage }))
-);
 const SEOAdminModal = lazyWithRetry(() =>
   import('./components/admin/SEOAdminModal').then((m) => ({ default: m.SEOAdminModal }))
 );
 
-const lastCampaignTrackAt = new Map<string, number>();
+const SAFE_UTM_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
+]);
 
-function normalizePartnerSlugForUrl(raw: string): string {
-  return String(raw || '')
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 64);
+function buildSanitizedMigrationUrl(search: string): string {
+  try {
+    const incoming = new URLSearchParams(search || '');
+    const clean = new URLSearchParams();
+    incoming.forEach((value, key) => {
+      if (SAFE_UTM_PARAMS.has(key.toLowerCase()) && value.trim()) {
+        clean.set(key.toLowerCase(), value.trim().slice(0, 120));
+      }
+    });
+    const qs = clean.toString();
+    return qs ? `/drama-platform-moved?${qs}` : '/drama-platform-moved';
+  } catch {
+    return '/drama-platform-moved';
+  }
+}
+
+function isRetiredDramaPath(pathname: string, search: string = ''): boolean {
+  const path = (pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  if (path === '/drama-platform-moved') return false;
+
+  // Preserve agency portfolio video links if /watch?v=<known-agency-video>
+  if (path === '/watch') {
+    try {
+      const params = new URLSearchParams(search || '');
+      const v = params.get('v') || params.get('video');
+      if (v && findVideoItem(v)) return false;
+    } catch {}
+    return true;
+  }
+
+  return (
+    /^\/watch(\/|$)/.test(path) ||
+    /^\/dramas?(\/|$)/.test(path) ||
+    /^\/episodes?(\/|$)/.test(path) ||
+    /^\/episode-\d+(\/|$)/.test(path) ||
+    /^\/teskilat(\/|-|$)/.test(path) ||
+    /^\/mehmed(\/|-|$)/.test(path) ||
+    /^\/gunesin-dogdugu-yer(\/|$)/.test(path) ||
+    /^\/yeralti(\/|$)/.test(path) ||
+    /^\/turkish-drama(\/|$)/.test(path) ||
+    /^\/memberships?(\/|$)/.test(path) ||
+    /^\/account(\/|$)/.test(path) ||
+    /^\/admin\/memberships(\/|$)/.test(path) ||
+    /^\/admin\/automation(\/|$)/.test(path)
+  );
+}
+
+function resolveRouteFromLocation(pathname: string, hash: string, search: string): AppRoute {
+  const path = (pathname || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  const cleanHash = (hash || '').toLowerCase();
+
+  if (path === '/drama-platform-moved' || isRetiredDramaPath(path, search)) {
+    return 'drama-platform-moved';
+  }
+  if (path === '/admin' || path.startsWith('/admin/') || cleanHash.includes('#admin')) return 'flow';
+  if (path === '/flow' || path.startsWith('/flow/') || cleanHash.includes('#flow')) return 'flow';
+  if (path === '/pricing' || cleanHash.includes('#pricing')) return 'pricing';
+  if (path === '/booking' || cleanHash.includes('#booking')) return 'booking';
+  if (path === '/gallery' || cleanHash.includes('#gallery')) return 'gallery';
+  if (path === '/creators' || path === '/for-creators' || cleanHash.includes('#creators')) return 'creators';
+  if (path === '/business' || path === '/for-business' || cleanHash.includes('#business')) return 'business';
+  if (path === '/agencies' || path === '/for-agencies' || cleanHash.includes('#agencies')) return 'agencies';
+  if (path === '/testimonials' || cleanHash.includes('#testimonials')) return 'testimonials';
+  if (path === '/case-studies' || cleanHash.includes('#case-studies')) return 'case-studies';
+  if (path === '/unlimited-editing' || cleanHash.includes('#unlimited-editing')) return 'unlimited-editing';
+  if (path === '/platform' || cleanHash.includes('#platform')) return 'platform';
+  if (path === '/about' || cleanHash.includes('#about')) return 'about';
+  if (path === '/privacy-policy' || path === '/privacy' || cleanHash.includes('#privacy')) return 'privacy';
+  if (path === '/terms' || cleanHash.includes('#terms')) return 'terms';
+  if (path === '/dmca' || cleanHash.includes('#dmca')) return 'dmca';
+  if (path === '/disclaimer' || cleanHash.includes('#disclaimer')) return 'disclaimer';
+  if (path === '/contact' || cleanHash.includes('#contact')) return 'contact';
+  return 'home';
 }
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<AppRoute>(() => {
     if (typeof window !== 'undefined') {
-      const path = window.location.pathname.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      const refSlug = extractReferralSlugFromLocation(window.location.pathname, window.location.search);
-
-      // Any referral link (?ref=slug or /membership/<slug>) opens the Membership Page directly
-      if (refSlug && !path.startsWith('/admin')) {
-        return 'membership';
-      }
-
-      if (path.startsWith('/admin/automation/whatsapp')) return 'admin-automation-whatsapp';
-      if (path.startsWith('/admin/automation/leads')) return 'admin-automation-leads';
-      if (path.startsWith('/admin/automation')) return 'admin-automation';
-      if (path.startsWith('/admin/memberships')) return 'admin-memberships';
-      if (path.includes('/admin') || hash.includes('#admin')) return 'flow';
-      if (path.includes('/flow') || hash.includes('#flow')) return 'flow';
-      if (path.includes('/pricing') || hash.includes('#pricing')) return 'pricing';
-      if (path.includes('/booking') || hash.includes('#booking')) return 'booking';
-      if (path.includes('/gallery') || hash.includes('#gallery')) return 'gallery';
-      if (path.includes('/creators') || hash.includes('#creators')) return 'creators';
-      if (path.includes('/business') || hash.includes('#business')) return 'business';
-      if (path.includes('/agencies') || hash.includes('#agencies')) return 'agencies';
-      if (path.includes('/testimonials') || hash.includes('#testimonials')) return 'testimonials';
-      if (path.includes('/case-studies') || hash.includes('#case-studies')) return 'case-studies';
-      if (path.includes('/unlimited-editing') || hash.includes('#unlimited-editing')) return 'unlimited-editing';
-      if (path.includes('/platform') || hash.includes('#platform')) return 'platform';
-      if (path.includes('/turkish-drama') || hash.includes('#turkish-drama')) return 'turkish-drama';
-      if (path.includes('/teskilat') || path.includes('/episode-186') || path.includes('/episode-187') || path.includes('/episode-188') || path.includes('/episode-189') || path.includes('/episode-192') || path.includes('/episode-193') || path.includes('/episode-194') || path.includes('/teskilat-188') || path.includes('/teskilat-189') || path.includes('/teskilat-192') || path.includes('/teskilat-193') || path.includes('/teskilat-194')) return 'teskilat-urdu';
-      if (path.includes('/gunesin-dogdugu-yer')) return 'gunesin-dogdugu-yer';
-      if (path.includes('/mehmed') || path.includes('/mehmed-fetihler-sultani')) return 'mehmed-fetihler-sultani';
-      if (path.includes('/yeralti')) return 'yeralti';
-      if (path.includes('/dramas')) return 'dramas';
-      if (path.startsWith('/account')) return 'account';
-      if (path.includes('/membership') || hash.includes('#membership')) return 'membership';
-      if (path.includes('/about') || hash.includes('#about')) return 'about';
-      if (path.includes('/privacy') || hash.includes('#privacy')) return 'privacy';
-      if (path.includes('/terms') || hash.includes('#terms')) return 'terms';
-      if (path.includes('/dmca') || hash.includes('#dmca')) return 'dmca';
-      if (path.includes('/disclaimer') || hash.includes('#disclaimer')) return 'disclaimer';
-      if (path.includes('/contact') || hash.includes('#contact')) return 'contact';
+      return resolveRouteFromLocation(
+        window.location.pathname,
+        window.location.hash,
+        window.location.search
+      );
     }
     return 'home';
   });
@@ -166,13 +176,15 @@ export default function App() {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
       if (
-        !path.startsWith('/admin/memberships') &&
-        !path.startsWith('/admin/automation') &&
-        (path.includes('/admin') || hash.includes('#admin'))
-      ) return 'admin';
+        !isRetiredDramaPath(path, window.location.search) &&
+        (path === '/admin' || path.startsWith('/admin/') || hash.includes('#admin'))
+      ) {
+        return 'admin';
+      }
     }
     return 'login';
   });
+
   const [activeVideoModal, setActiveVideoModal] = useState<string | null>(null);
   const [activeVideoTitle, setActiveVideoTitle] = useState<string>('');
   const [activeVideoAspect, setActiveVideoAspect] = useState<'16/9' | '9/16'>('16/9');
@@ -182,64 +194,26 @@ export default function App() {
   useEffect(() => {
     const handleUrlStateAndVideo = () => {
       const rawPath = window.location.pathname;
-      const path = rawPath.toLowerCase();
+      const path = rawPath.toLowerCase().replace(/\/+$/, '') || '/';
       const hash = window.location.hash.toLowerCase();
-      const originalLanding = `${window.location.pathname}${window.location.search}`;
-
-      let videoQueryParam: string | null = null;
       const params = new URLSearchParams(window.location.search);
-      const refSlugRaw = extractReferralSlugFromLocation(window.location.pathname, window.location.search);
 
-      if (refSlugRaw && !path.startsWith('/admin')) {
-        const cleanSlug = normalizePartnerSlugForUrl(refSlugRaw);
-        if (cleanSlug) {
-          setStoredReferralCode(refSlugRaw);
-          setStoredReferralPartnerMeta({
-            slug: cleanSlug,
-            referralCode: refSlugRaw.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32),
-            referralPath: `/membership/${cleanSlug}`,
-            referralUrl: `https://feviqo.com/membership/${encodeURIComponent(cleanSlug)}`,
-          });
-
-          // Preserve referral partner name in the browser URL bar: /membership/<partner-slug>
-          const cleanParams = new URLSearchParams(window.location.search);
-          cleanParams.delete('ref');
-          cleanParams.delete('referral');
-          cleanParams.delete('partner');
-          cleanParams.delete('_fv');
-          const remainingSearch = cleanParams.toString();
-          const desiredUrl = `/membership/${encodeURIComponent(cleanSlug)}${
-            remainingSearch ? `?${remainingSearch}` : ''
-          }`;
-          if (`${window.location.pathname}${window.location.search}` !== desiredUrl) {
-            try {
-              window.history.replaceState({ route: 'membership', ref: cleanSlug }, '', desiredUrl);
-            } catch {}
-          }
-
-          const nowTs = Date.now();
-          const lastTracked = lastCampaignTrackAt.get(cleanSlug) || 0;
-          if (nowTs - lastTracked > 1500) {
-            lastCampaignTrackAt.set(cleanSlug, nowTs);
-            void trackReferralCampaignVisit(cleanSlug, originalLanding);
-          }
-
-          setCurrentRoute('membership');
-          return;
-        }
+      // Client-side fallback for any retired drama URL (server-side returns HTTP 301)
+      if (isRetiredDramaPath(path, window.location.search)) {
+        const cleanMigrationUrl = buildSanitizedMigrationUrl(window.location.search);
+        try {
+          window.history.replaceState({ route: 'drama-platform-moved' }, '', cleanMigrationUrl);
+        } catch {}
+        setCurrentRoute('drama-platform-moved');
+        return;
       }
 
-      videoQueryParam = params.get('v') || params.get('video') || params.get('watch');
+      let videoQueryParam: string | null = params.get('v') || params.get('video');
 
       if (!videoQueryParam && hash.includes('v=')) {
         const hashSearch = hash.includes('?') ? hash.substring(hash.indexOf('?')) : hash.replace('#', '?');
         const hashParams = new URLSearchParams(hashSearch);
         videoQueryParam = hashParams.get('v') || hashParams.get('video');
-      }
-
-      if (!videoQueryParam) {
-        const pathMatch = path.match(/\/(?:v|watch|video)\/([a-zA-Z0-9_-]+)/);
-        if (pathMatch) videoQueryParam = pathMatch[1];
       }
 
       if (videoQueryParam) {
@@ -249,72 +223,19 @@ export default function App() {
         setActiveVideoTitle(item?.title || '');
         setActiveVideoAspect(item?.orientation === 'vertical' ? '9/16' : '16/9');
         setCurrentRoute('gallery');
+        if (path === '/watch') {
+          try {
+            window.history.replaceState({ route: 'gallery', v: cleanId }, '', `/gallery?v=${encodeURIComponent(cleanId)}`);
+          } catch {}
+        }
+        return;
       }
 
-      if (path.startsWith('/admin/automation/whatsapp')) {
-        setCurrentRoute('admin-automation-whatsapp');
-      } else if (path.startsWith('/admin/automation/leads')) {
-        setCurrentRoute('admin-automation-leads');
-      } else if (path.startsWith('/admin/automation')) {
-        setCurrentRoute('admin-automation');
-      } else if (path.startsWith('/admin/memberships')) {
-        setCurrentRoute('admin-memberships');
-      } else if (path.includes('/admin') || hash.includes('#admin')) {
-        setCurrentRoute('flow');
+      const resolved = resolveRouteFromLocation(path, hash, window.location.search);
+      if (resolved === 'flow' && (path === '/admin' || path.startsWith('/admin/') || hash.includes('#admin'))) {
         setFlowInitialView('admin');
-      } else if (path.includes('/flow') || hash.includes('#flow')) {
-        setCurrentRoute('flow');
-      } else if (path.includes('/pricing') || hash.includes('#pricing')) {
-        setCurrentRoute('pricing');
-      } else if (path.includes('/booking') || hash.includes('#booking')) {
-        setCurrentRoute('booking');
-      } else if (path.includes('/gallery') || hash.includes('#gallery')) {
-        setCurrentRoute('gallery');
-      } else if (path.includes('/creators') || path.includes('/for-creators') || hash.includes('#creators')) {
-        setCurrentRoute('creators');
-      } else if (path.includes('/business') || path.includes('/for-business') || hash.includes('#business')) {
-        setCurrentRoute('business');
-      } else if (path.includes('/agencies') || path.includes('/for-agencies') || hash.includes('#agencies')) {
-        setCurrentRoute('agencies');
-      } else if (path.includes('/testimonials') || hash.includes('#testimonials')) {
-        setCurrentRoute('testimonials');
-      } else if (path.includes('/case-studies') || hash.includes('#case-studies')) {
-        setCurrentRoute('case-studies');
-      } else if (path.includes('/unlimited-editing') || hash.includes('#unlimited-editing')) {
-        setCurrentRoute('unlimited-editing');
-      } else if (path.includes('/platform') || hash.includes('#platform')) {
-        setCurrentRoute('platform');
-      } else if (path.includes('/teskilat') || path.includes('/episode-186') || path.includes('/episode-187') || path.includes('/episode-188') || path.includes('/episode-189') || path.includes('/episode-192') || path.includes('/episode-193') || path.includes('/episode-194') || path.includes('/teskilat-186') || path.includes('/teskilat-187') || path.includes('/teskilat-188') || path.includes('/teskilat-189') || path.includes('/teskilat-192') || path.includes('/teskilat-193') || path.includes('/teskilat-194') || hash.includes('#teskilat')) {
-        setCurrentRoute('teskilat-urdu');
-      } else if (path.includes('/gunesin-dogdugu-yer')) {
-        setCurrentRoute('gunesin-dogdugu-yer');
-      } else if (path.includes('/mehmed') || path.includes('/mehmed-fetihler-sultani')) {
-        setCurrentRoute('mehmed-fetihler-sultani');
-      } else if (path.includes('/yeralti')) {
-        setCurrentRoute('yeralti');
-      } else if (path.includes('/dramas')) {
-        setCurrentRoute('dramas');
-      } else if (path.startsWith('/account')) {
-        setCurrentRoute('account');
-      } else if (path.includes('/membership') || hash.includes('#membership')) {
-        setCurrentRoute('membership');
-      } else if (path.includes('/turkish-drama') || hash.includes('#turkish-drama')) {
-        setCurrentRoute('turkish-drama');
-      } else if (path.includes('/about') || hash.includes('#about')) {
-        setCurrentRoute('about');
-      } else if (path.includes('/privacy') || hash.includes('#privacy')) {
-        setCurrentRoute('privacy');
-      } else if (path.includes('/terms') || hash.includes('#terms')) {
-        setCurrentRoute('terms');
-      } else if (path.includes('/dmca') || hash.includes('#dmca')) {
-        setCurrentRoute('dmca');
-      } else if (path.includes('/disclaimer') || hash.includes('#disclaimer')) {
-        setCurrentRoute('disclaimer');
-      } else if (path.includes('/contact') || hash.includes('#contact')) {
-        setCurrentRoute('contact');
-      } else {
-        setCurrentRoute('home');
       }
+      setCurrentRoute(resolved);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -339,7 +260,6 @@ export default function App() {
     window.addEventListener('feviqo-navigate-url', handleCustomUrlNavigate);
     window.addEventListener('keydown', handleKeyDown);
     initializeAssetSync();
-    testFirestoreConnection().catch(() => {});
     return () => {
       window.removeEventListener('popstate', handleUrlStateAndVideo);
       window.removeEventListener('feviqo-navigate-url', handleCustomUrlNavigate);
@@ -347,7 +267,7 @@ export default function App() {
     };
   }, []);
 
-  // Dynamic SEO title & metadata updates for keyword ranking across routes
+  // Dynamic SEO title & metadata updates for agency routes
   useEffect(() => {
     const titles: Record<AppRoute, string> = {
       'home': 'FEVIQO - Unlimited Video Editing Service & Creative Agency',
@@ -364,23 +284,12 @@ export default function App() {
       'flow': 'FEVIQO Flow - Video Request Portal & Dashboard',
       'platform': 'FEVIQO Flow Portal - Manage Video Edits & Assets',
       'admin': 'FEVIQO Admin Portal - Dashboard & Client Management',
-      'turkish-drama': 'Turkish TV & Drama Content Licensing | FEVIQO',
-      'teskilat-urdu': 'Teşkilat Season 7 — Turkish Drama Episode Guides & Urdu Subtitles | FEVIQO',
-      'gunesin-dogdugu-yer': 'Güneşin Doğduğu Yer — Episode Summary & Urdu Subtitle Updates | FEVIQO',
-      'mehmed-fetihler-sultani': 'Mehmed: Fetihler Sultanı — Episode Summary & Urdu Subtitle Updates | FEVIQO',
-      'yeralti': 'Yeraltı (جرائم کی دنیا) — Episode Summary & Urdu Dubbing Updates | FEVIQO',
-      'dramas': 'Turkish Drama Episode Guides & Urdu Subtitles | FEVIQO',
-      'membership': 'FEVIQO VIP Membership – Subtitle & Dubbing Updates | FEVIQO',
-      'account': 'My Account | FEVIQO',
-      'admin-memberships': 'FEVIQO Membership & Payment Verification Admin',
-      'admin-automation': 'FEVIQO WhatsApp Cloud API & Automation Admin',
-      'admin-automation-whatsapp': 'FEVIQO Manual WhatsApp Center & Customer Queue',
-      'admin-automation-leads': 'FEVIQO Video Editing Leads & WhatsApp Inbox',
+      'drama-platform-moved': 'Our Turkish Drama Platform Has Moved | FEVIQO',
       'privacy': 'Privacy Policy & Advertising Cookie Disclosure | FEVIQO',
       'terms': 'Terms of Service | FEVIQO',
       'dmca': 'DMCA & Copyright Policy | FEVIQO',
       'disclaimer': 'Disclaimer | FEVIQO',
-      'contact': 'Contact Us | FEVIQO'
+      'contact': 'Contact Us | FEVIQO',
     };
 
     const pathConfig = getSEOConfigForPath(window.location.pathname);
@@ -408,27 +317,11 @@ export default function App() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    const currentPartnerSlug =
-      typeof window !== 'undefined'
-        ? extractReferralSlugFromLocation(window.location.pathname, window.location.search)
-        : null;
     const newPath =
       route === 'home'
         ? '/'
         : route === 'privacy'
         ? '/privacy-policy'
-        : route === 'teskilat-urdu'
-        ? '/teskilat'
-        : route === 'admin-memberships'
-        ? '/admin/memberships'
-        : route === 'admin-automation'
-        ? '/admin/automation'
-        : route === 'admin-automation-whatsapp'
-        ? '/admin/automation/whatsapp'
-        : route === 'admin-automation-leads'
-        ? '/admin/automation/leads'
-        : route === 'membership' && currentPartnerSlug
-        ? `/membership/${encodeURIComponent(normalizePartnerSlugForUrl(currentPartnerSlug))}`
         : `/${route}`;
     try {
       window.history.pushState({ route }, '', newPath);
@@ -449,7 +342,7 @@ export default function App() {
 
     try {
       const shareId = item?.id || videoSource;
-      const sharePath = `/watch?v=${encodeURIComponent(shareId)}`;
+      const sharePath = `/gallery?v=${encodeURIComponent(shareId)}`;
       window.history.pushState({ v: shareId }, '', sharePath);
     } catch {}
   };
@@ -747,25 +640,16 @@ export default function App() {
           </div>
         );
 
-      case 'turkish-drama':
+      case 'drama-platform-moved':
         return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-[#22C55E] selection:text-white flex flex-col">
-            <TurkishDramaPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-            <Footer 
-              onBookCall={handleOpenBookCall}
-              onGetStarted={handleOpenBookCall}
-              onNavigateSection={handleNavigateSection}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={() => navigateTo('flow')}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
+          <DramaPlatformMovedPage
+            onBackToHome={() => navigateTo('home')}
+            onBookCall={handleOpenBookCall}
+            onNavigateSection={handleNavigateSection}
+            onNavigatePricing={() => navigateTo('pricing')}
+            onNavigateFlow={(view) => navigateTo('flow', view)}
+            onNavigatePage={(route) => navigateTo(route)}
+          />
         );
 
       case 'privacy':
@@ -823,152 +707,11 @@ export default function App() {
           />
         );
 
-      case 'teskilat-urdu':
-        return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-[#22C55E] selection:text-white flex flex-col">
-            <TeskilatDramaPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-            <Footer 
-              onBookCall={handleOpenBookCall}
-              onGetStarted={handleOpenBookCall}
-              onNavigateSection={handleNavigateSection}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={() => navigateTo('flow')}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
-        );
-
-      case 'dramas':
-        return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-[#22C55E] selection:text-white flex flex-col">
-            <DramasPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
-        );
-
-      case 'membership':
-      case 'account':
-        return (
-          <MembershipPage
-            onNavigatePage={(route) => navigateTo(route)}
-            onBookCall={() => handleOpenBookCall()}
-            onNavigateSection={handleNavigateSection}
-            onNavigatePricing={() => navigateTo('pricing')}
-            onNavigateFlow={(view) => navigateTo('flow', view)}
-            initialViewAccount={
-              currentRoute === 'account' ||
-              (typeof window !== 'undefined' && window.location.pathname.toLowerCase().startsWith('/account'))
-            }
-          />
-        );
-
-      case 'admin-memberships':
-        return (
-          <MembershipAdminPage
-            onBookCall={() => handleOpenBookCall()}
-            onNavigateSection={handleNavigateSection}
-            onNavigatePricing={() => navigateTo('pricing')}
-            onNavigateFlow={(view) => navigateTo('flow', view)}
-            onNavigatePage={(route) => navigateTo(route)}
-          />
-        );
-
-      case 'admin-automation':
-        return (
-          <AdminAutomationPage
-            onBookCall={() => handleOpenBookCall()}
-            onNavigateSection={handleNavigateSection}
-            onNavigatePricing={() => navigateTo('pricing')}
-            onNavigateFlow={(view) => navigateTo('flow', view)}
-            onNavigatePage={(route) => navigateTo(route)}
-          />
-        );
-
-      case 'admin-automation-whatsapp':
-        return (
-          <AdminWhatsAppCenterPage
-            onBookCall={() => handleOpenBookCall()}
-            onNavigateSection={handleNavigateSection}
-            onNavigatePricing={() => navigateTo('pricing')}
-            onNavigateFlow={(view) => navigateTo('flow', view)}
-            onNavigatePage={(route) => navigateTo(route)}
-          />
-        );
-
-      case 'admin-automation-leads':
-        return (
-          <AdminAutomationLeadsPage
-            onBookCall={() => handleOpenBookCall()}
-            onNavigateSection={handleNavigateSection}
-            onNavigatePricing={() => navigateTo('pricing')}
-            onNavigateFlow={(view) => navigateTo('flow', view)}
-            onNavigatePage={(route) => navigateTo(route)}
-          />
-        );
-
-      case 'gunesin-dogdugu-yer':
-        return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-emerald-500 selection:text-white flex flex-col">
-            <GunesinDramaPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-            <Footer 
-              onBookCall={handleOpenBookCall}
-              onGetStarted={handleOpenBookCall}
-              onNavigateSection={handleNavigateSection}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={() => navigateTo('flow')}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
-        );
-
-      case 'mehmed-fetihler-sultani':
-        return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-[#22C55E] selection:text-white flex flex-col">
-            <MehmedDramaPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
-        );
-
-      case 'yeralti':
-        return (
-          <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans selection:bg-[#22C55E] selection:text-white flex flex-col">
-            <YeraltiDramaPage 
-              onBackToHome={() => navigateTo('home')}
-              onBookCall={handleOpenBookCall}
-              onNavigatePricing={() => navigateTo('pricing')}
-              onNavigateFlow={(view) => navigateTo('flow', view)}
-              onNavigatePage={(route) => navigateTo(route)}
-            />
-          </div>
-        );
-
       case 'home':
       default:
         return (
           <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-900 font-sans flex flex-col selection:bg-[#22C55E] selection:text-white">
-            {/* Top Banner Alert (Original Agency Announcement) */}
+            {/* Top Banner Alert */}
             <TopAlertBar onBookCall={handleOpenBookCall} />
 
             {/* Main Navigation Bar */}
@@ -1055,63 +798,12 @@ export default function App() {
       case 'about': return '/about';
       case 'flow': return '/admin';
       case 'platform': return '/platform';
-      case 'turkish-drama': return '/turkish-drama';
-      case 'gunesin-dogdugu-yer':
-        if (typeof window !== 'undefined' && window.location.pathname.includes('/episode-')) {
-          return window.location.pathname;
-        }
-        return '/gunesin-dogdugu-yer';
-      case 'mehmed-fetihler-sultani':
-        if (typeof window !== 'undefined' && window.location.pathname.includes('/episode-')) {
-          return window.location.pathname;
-        }
-        return '/mehmed-fetihler-sultani';
-      case 'yeralti':
-        if (typeof window !== 'undefined' && window.location.pathname.includes('/episode-')) {
-          return window.location.pathname;
-        }
-        return '/yeralti';
-      case 'dramas': return '/dramas';
-      case 'membership':
-        if (typeof window !== 'undefined' && /^\/memberships?\/[a-z0-9_-]+/i.test(window.location.pathname)) {
-          return window.location.pathname;
-        }
-        return '/membership';
-      case 'account': return '/account';
-      case 'admin-memberships': return '/admin/memberships';
-      case 'admin-automation': return '/admin/automation';
-      case 'admin-automation-whatsapp': return '/admin/automation/whatsapp';
-      case 'admin-automation-leads': return '/admin/automation/leads';
+      case 'drama-platform-moved': return '/drama-platform-moved';
       case 'privacy': return '/privacy-policy';
       case 'terms': return '/terms';
       case 'dmca': return '/dmca';
       case 'disclaimer': return '/disclaimer';
       case 'contact': return '/contact';
-      case 'teskilat-urdu':
-        if (typeof window !== 'undefined') {
-          if (window.location.pathname.includes('/episode-194') || window.location.pathname.includes('194')) {
-            return '/teskilat/episode-194';
-          }
-          if (window.location.pathname.includes('/episode-193') || window.location.pathname.includes('193')) {
-            return '/teskilat/episode-193';
-          }
-          if (window.location.pathname.includes('/episode-192') || window.location.pathname.includes('192')) {
-            return '/teskilat/episode-192';
-          }
-          if (window.location.pathname.includes('/episode-189') || window.location.pathname.includes('189')) {
-            return '/teskilat/episode-189';
-          }
-          if (window.location.pathname.includes('/episode-188') || window.location.pathname.includes('188')) {
-            return '/teskilat/episode-188';
-          }
-          if (window.location.pathname.includes('/episode-187')) {
-            return '/teskilat/episode-187';
-          }
-          if (window.location.pathname.includes('/episode-186')) {
-            return '/teskilat/episode-186';
-          }
-        }
-        return '/teskilat';
       default: return '/';
     }
   };
@@ -1123,7 +815,7 @@ export default function App() {
     : getPathForRoute(currentRoute);
 
   return (
-    <LanguageProvider>
+    <>
       <SEOHead pathname={seoPath} />
 
       <Suspense fallback={null}>
@@ -1161,11 +853,8 @@ export default function App() {
         )}
       </Suspense>
 
-      {/* Global Phone Completion Enforcement for Google Accounts */}
-      <GlobalPhoneCompletionGuard currentRoute={currentRoute} />
-
       {/* Global Cookie Consent Banner */}
       <CookieBanner />
-    </LanguageProvider>
+    </>
   );
 }

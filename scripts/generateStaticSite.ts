@@ -58,12 +58,12 @@ async function main() {
     }
   }
 
-  // Ensure /account is also pre-rendered for direct navigation
-  if (!routePaths.includes('/account')) {
-    routePaths.push('/account');
+  // Ensure /drama-platform-moved is pre-rendered with proper SEO tags (noindex, follow)
+  if (!routePaths.includes('/drama-platform-moved')) {
+    routePaths.push('/drama-platform-moved');
   }
 
-  console.log(`Pre-rendering ${routePaths.length} canonical routes from sitemap.xml...`);
+  console.log(`Pre-rendering ${routePaths.length} routes into dist/...`);
   let renderedCount = 0;
 
   for (const routePath of routePaths) {

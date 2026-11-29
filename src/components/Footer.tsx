@@ -1,22 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
-  Calendar, 
   MessageCircle, 
   Mail, 
-  HelpCircle,
   Facebook,
   Instagram,
   Linkedin,
   Youtube,
-  Gift,
-  ArrowRight,
-  Check,
-  Copy
 } from 'lucide-react';
 import { FeviqoHeaderLogo } from './FeviqoLogo';
 import { AppRoute } from '../types';
-import { useLanguage } from '../i18n/LanguageContext';
-import { MEMBERSHIP_COPY } from '../i18n/membershipTranslations';
 
 interface FooterProps {
   onBookCall: () => void;
@@ -29,33 +21,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ 
   onBookCall, 
-  onGetStarted, 
   onNavigateSection,
   onNavigatePricing,
   onNavigateFlow,
   onNavigatePage,
 }) => {
-  const { t, isUrdu } = useLanguage();
-  const [giftEmail, setGiftEmail] = useState('');
-  const [giftClaimed, setGiftClaimed] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [giftError, setGiftError] = useState('');
-
-  const handleClaimGift = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!giftEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(giftEmail)) {
-      setGiftError('Please enter a valid email address.');
-      return;
-    }
-    setGiftError('');
-    setGiftClaimed(true);
-  };
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText('FEVIQO200');
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
 
   const nav = (route: AppRoute) => {
     if (onNavigatePage) {
@@ -84,8 +54,8 @@ export const Footer: React.FC<FooterProps> = ({
             >
               <FeviqoHeaderLogo theme="dark" className="h-9 sm:h-10 w-auto object-contain transition-opacity group-hover:opacity-90" />
             </a>
-            <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed font-normal max-w-sm" dir={isUrdu ? 'rtl' : 'ltr'}>
-              {t(MEMBERSHIP_COPY.footer.tagline)}
+            <p className="text-emerald-100/90 text-xs sm:text-sm leading-relaxed font-normal max-w-sm">
+              Dedicated senior video editors &amp; creative production teams for creators, brands, and agencies — flat monthly pricing with 24–48h turnarounds.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a 
@@ -130,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 1: Services */}
           <div>
             <h4 className="font-extrabold text-white text-sm uppercase tracking-wider mb-4">
-              {t(MEMBERSHIP_COPY.footer.servicesHeading)}
+              Services
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-emerald-100 font-normal">
               <li>
@@ -144,14 +114,8 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <a href="/turkish-drama" onClick={(e) => { e.preventDefault(); nav('turkish-drama'); }} className="hover:text-white transition cursor-pointer text-emerald-300 font-semibold flex items-center gap-1.5">
-                  <span>Turkish TV Licensing (Pakistan)</span>
-                  <span className="px-1.5 py-0.2 rounded bg-emerald-400/20 text-[#DBFF4C] text-[9px] font-black">B2B</span>
-                </a>
-              </li>
-              <li>
                 <a href="/gallery" onClick={(e) => { e.preventDefault(); nav('gallery'); }} className="hover:text-white transition cursor-pointer">
-                  Video Gallery (Categories)
+                  Video Gallery (Portfolio)
                 </a>
               </li>
               <li>
@@ -170,7 +134,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 2: Solutions */}
           <div>
             <h4 className="font-extrabold text-white text-sm uppercase tracking-wider mb-4">
-              {t(MEMBERSHIP_COPY.footer.solutionsHeading)}
+              Solutions
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-emerald-100 font-normal">
               <li>
@@ -198,102 +162,39 @@ export const Footer: React.FC<FooterProps> = ({
                   Testimonials &amp; Reviews
                 </a>
               </li>
-              <li>
-                <a href="/about" onClick={(e) => { e.preventDefault(); nav('about'); }} className="hover:text-white transition cursor-pointer text-[#22C55E] font-bold">
-                  About Us (Leadership)
-                </a>
-              </li>
             </ul>
           </div>
 
-          {/* Column 3: Turkish Drama Episode Guides & Urdu Subtitles */}
+          {/* Column 3: Company */}
           <div>
             <h4 className="font-extrabold text-white text-sm uppercase tracking-wider mb-4 text-[#22C55E]">
-              {t(MEMBERSHIP_COPY.footer.dramasHeading)}
+              Company
             </h4>
-            <ul className="space-y-2 text-xs text-emerald-100 font-normal">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-emerald-100 font-normal">
               <li>
-                <a href="/yeralti" onClick={(e) => { e.preventDefault(); nav('yeralti'); }} className="hover:text-white transition cursor-pointer font-black text-[#22C55E] flex items-center justify-between">
-                  <span>Yeraltı — Dubbing Updates</span>
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-black text-[9px] uppercase tracking-wider">GUIDE</span>
+                <a href="/about" onClick={(e) => { e.preventDefault(); nav('about'); }} className="hover:text-white transition cursor-pointer text-[#22C55E] font-bold">
+                  About FEVIQO
                 </a>
               </li>
               <li>
-                <a
-                  href="/mehmed-fetihler-sultani/episode-90"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey) {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/mehmed-fetihler-sultani/episode-90' }));
-                    }
-                  }}
-                  className="hover:text-white transition cursor-pointer font-black text-amber-300 flex items-center justify-between"
-                >
-                  <span>Mehmed Ep 90 — Summary &amp; Notes</span>
-                  <span className="px-1.5 py-0.5 rounded bg-emerald-600/80 text-white font-black text-[9px] uppercase tracking-wider">NEW</span>
+                <a href="/booking" onClick={(e) => { e.preventDefault(); nav('booking'); }} className="hover:text-white transition cursor-pointer">
+                  Book a Strategy Call
                 </a>
               </li>
               <li>
-                <a
-                  href="/mehmed-fetihler-sultani/episode-89"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey) {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/mehmed-fetihler-sultani/episode-89' }));
-                    }
-                  }}
-                  className="hover:text-white transition cursor-pointer font-bold text-emerald-200 block"
-                >
-                  Mehmed Ep 89 — Episode Summary
+                <a href="/case-studies" onClick={(e) => { e.preventDefault(); nav('case-studies'); }} className="hover:text-white transition cursor-pointer">
+                  Client Results
                 </a>
               </li>
               <li>
-                <a href="/mehmed-fetihler-sultani" onClick={(e) => { e.preventDefault(); nav('mehmed-fetihler-sultani'); }} className="hover:text-white transition cursor-pointer font-bold text-[#22C55E] block">
-                  Mehmed: Subtitle &amp; Dubbing Updates
+                <a href="/gallery" onClick={(e) => { e.preventDefault(); nav('gallery'); }} className="hover:text-white transition cursor-pointer">
+                  Featured Reels &amp; Work
                 </a>
               </li>
               <li>
-                <a
-                  href="/gunesin-dogdugu-yer/episode-7"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey) {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/gunesin-dogdugu-yer/episode-7' }));
-                    }
-                  }}
-                  className="hover:text-white transition cursor-pointer font-bold text-amber-300 block"
-                >
-                  Güneşin Doğduğu Yer Ep 7 Notes
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/teskilat/episode-189"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey) {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent('feviqo-navigate-url', { detail: '/teskilat/episode-189' }));
-                    }
-                  }}
-                  className="hover:text-white transition cursor-pointer font-bold text-emerald-300 block"
-                >
-                  Teşkilat Ep 189 — Summary &amp; Notes
-                </a>
-              </li>
-              <li>
-                <a href="/teskilat" onClick={(e) => { e.preventDefault(); nav('teskilat-urdu'); }} className="hover:text-white transition cursor-pointer font-bold text-[#22C55E] block">
-                  Teşkilat Season 7 Episode Guides
-                </a>
-              </li>
-              <li>
-                <a href="/gunesin-dogdugu-yer" onClick={(e) => { e.preventDefault(); nav('gunesin-dogdugu-yer'); }} className="hover:text-white transition cursor-pointer font-bold text-emerald-300 block">
-                  Güneşin Doğduğu Yer Guides
-                </a>
-              </li>
-              <li>
-                <a href="/dramas" onClick={(e) => { e.preventDefault(); nav('dramas'); }} className="hover:text-white transition cursor-pointer text-[#DBFF4C] font-extrabold underline block mt-1">
-                  All Episode Guides &amp; Urdu Subtitles &rarr;
-                </a>
+                <button onClick={onNavigateFlow} className="hover:text-white transition cursor-pointer text-left">
+                  Client Login (FEVIQO Flow)
+                </button>
               </li>
             </ul>
           </div>
@@ -391,7 +292,7 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Bar: Copyright & Compliance */}
         <div className="pt-8 border-t border-emerald-900/80 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-200/80 gap-4">
           <div>
-            {t(MEMBERSHIP_COPY.footer.copyright)}
+            &copy; {new Date().getFullYear()} FEVIQO. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-5 sm:gap-6">
             <a
@@ -404,7 +305,7 @@ export const Footer: React.FC<FooterProps> = ({
               }}
               className="hover:text-[#22C55E] hover:underline font-semibold transition cursor-pointer"
             >
-              {t(MEMBERSHIP_COPY.footer.privacyPolicy)}
+              Privacy Policy
             </a>
             <a
               href="/terms"
@@ -416,7 +317,7 @@ export const Footer: React.FC<FooterProps> = ({
               }}
               className="hover:text-[#22C55E] hover:underline font-semibold transition cursor-pointer"
             >
-              {t(MEMBERSHIP_COPY.footer.termsOfService)}
+              Terms of Service
             </a>
             <a
               href="/dmca"
@@ -461,7 +362,7 @@ export const Footer: React.FC<FooterProps> = ({
               Sitemap
             </a>
             <button onClick={onNavigateFlow} className="text-[#22C55E] hover:underline font-bold transition cursor-pointer">
-              {t(MEMBERSHIP_COPY.footer.adminFlowPortal)}
+              FEVIQO Flow Portal
             </button>
           </div>
         </div>

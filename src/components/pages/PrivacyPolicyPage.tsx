@@ -75,7 +75,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             <span>Your Privacy Matters at FEVIQO</span>
           </h2>
           <p className="text-sm text-slate-700">
-            This Privacy Policy explains how FEVIQO collects, uses, discloses, and safeguards your information when you visit <strong>https://feviqo.com</strong>, read our Turkish drama episode guides and reviews, or use our video editing and creative studio services. Please read this policy carefully.
+            This Privacy Policy explains how FEVIQO collects, uses, discloses, and safeguards your information when you visit <strong>https://feviqo.com</strong>, use the FEVIQO Flow client portal, or engage our professional video editing and creative services agency. Please read this policy carefully.
           </p>
         </div>
 
@@ -137,10 +137,10 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             3. Cookies &amp; Tracking Technologies
           </h2>
           <p>
-            FEVIQO uses cookies, local storage, and web beacons to remember visitor preferences (such as language selection and reader discussion comments), measure site performance, and deliver relevant editorial and advertising experiences.
+            FEVIQO uses cookies, local storage, and web beacons to remember visitor preferences, authenticate FEVIQO Flow sessions, measure site performance, and improve the client experience.
           </p>
           <p>
-            You may choose to disable cookies through your individual browser options. Please note that disabling certain cookies may affect site preferences, though core editorial articles and episode guides remain accessible.
+            You may choose to disable cookies through your individual browser options. Please note that disabling certain cookies may affect portal preferences, though core agency information pages remain accessible.
           </p>
         </section>
 
@@ -202,7 +202,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             Email: <a href="mailto:partner@feviqo.com" className="underline">partner@feviqo.com</a>
           </div>
           <p className="text-xs text-slate-400 pt-2">
-            FEVIQO Ltd. &bull; Editorial Portal &amp; Creative Video Studio &bull;{' '}
+            FEVIQO Ltd. &bull; Professional Video Editing &amp; Creative Agency &bull;{' '}
             <a
               href="/contact"
               onClick={(e) => {

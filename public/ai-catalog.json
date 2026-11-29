@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "FEVIQO AI & Service Catalog",
-  "version": "1.0.0",
-  "description": "Machine-readable catalog of FEVIQO creative video editing capabilities, drama portals, and strategy tools.",
+  "version": "1.1.0",
+  "description": "Machine-readable catalog of FEVIQO creative video editing and performance post-production services.",
   "publisher": {
     "name": "FEVIQO Studio",
     "url": "https://feviqo.com",
@@ -31,18 +31,11 @@
       "tags": ["paid-ads", "direct-response", "e-commerce", "b2b"]
     },
     {
-      "id": "turkish-drama-streaming",
-      "name": "Turkish Drama Urdu Subtitles Streaming",
-      "description": "1080p HD Turkish drama streaming portal with high-fidelity Urdu subtitles and story recaps.",
-      "url": "https://feviqo.com/dramas",
-      "tags": ["turkish-drama", "urdu-subtitles", "mehmed-fetihler-sultani", "teskilat"]
-    },
-    {
-      "id": "feviqo-premium-membership",
-      "name": "FEVIQO Premium Membership",
-      "description": "Starter, Standard, Plus, and VIP plans (PKR & USD) for Urdu-dubbed Turkish drama episode access.",
-      "url": "https://feviqo.com/membership",
-      "tags": ["membership", "urdu-dubbed", "turkish-dramas", "pricing"]
+      "id": "white-label-agency-pods",
+      "name": "White-Label Video Editing Pods for Agencies",
+      "description": "Dedicated white-label video editing pods scaling creative output for marketing agencies.",
+      "url": "https://feviqo.com/agencies",
+      "tags": ["white-label", "agency-pods", "video-editing", "post-production"]
     }
   ],
   "endpoints": {

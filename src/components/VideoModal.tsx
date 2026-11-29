@@ -70,8 +70,8 @@ export const VideoModal: React.FC<VideoModalProps> = ({
   const videoIdForShare = cleanId || propVimeoId || 'reel-3';
 
   const handleCopyShareLink = () => {
-    // Generate clean short link (e.g. feviqo.com/watch?v=reel-3 or window.location.origin/watch?v=reel-3)
-    const shareUrl = `${window.location.origin}/watch?v=${videoIdForShare}`;
+    // Generate clean portfolio share link (e.g. feviqo.com/gallery?v=reel-3)
+    const shareUrl = `${window.location.origin}/gallery?v=${videoIdForShare}`;
 
     navigator.clipboard.writeText(shareUrl).then(() => {
       setCopied(true);

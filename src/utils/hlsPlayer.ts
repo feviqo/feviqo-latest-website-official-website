@@ -9,22 +9,19 @@ export interface AttachHlsOptions {
 }
 
 /**
- * Checks whether a media URL is an HLS manifest or proxied HLS stream.
+ * Checks whether a media URL is an HLS manifest stream.
  */
 export function isHlsStream(url?: string | null): boolean {
   if (!url) return false;
   const trimmed = String(url).trim().toLowerCase();
   return (
     trimmed.includes('.m3u8') ||
-    trimmed.includes('stream.mux.com/') ||
-    trimmed.startsWith('/api/membership/stream/')
+    trimmed.includes('stream.mux.com/')
   );
 }
 
 /**
  * Extracts a Mux playback ID from a standard `https://stream.mux.com/<id>.m3u8` URL.
- * Returns `null` for backend-proxied `/api/membership/stream/...` URLs so `<mux-video>`
- * does not attempt to hit `stream.mux.com` directly with a malformed ID.
  */
 export function extractMuxPlaybackId(streamUrl?: string | null): string | null {
   if (!streamUrl) return null;

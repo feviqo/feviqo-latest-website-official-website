@@ -1,16 +1,51 @@
-# Cloudflare Pages SPA & Pre-Rendered Route Rules for FEVIQO
-/mehmed /mehmed-fetihler-sultani 301
-/mehmed/episode-87 /mehmed-fetihler-sultani/episode-87 301
-/mehmed/episode-88 /mehmed-fetihler-sultani/episode-88 301
-/mehmed/episode-89 /mehmed-fetihler-sultani/episode-89 301
-/mehmed/episode-90 /mehmed-fetihler-sultani/episode-90 301
-/teskilat-urdu /teskilat 301
-/memberships /membership 301
+# Cloudflare Pages / Edge Redirect & Rewrite Rules for FEVIQO.COM
+# Retired Turkish drama & drama membership URLs permanently redirect (301) to /drama-platform-moved
+/drama /drama-platform-moved 301
+/drama/* /drama-platform-moved 301
+/dramas /drama-platform-moved 301
+/dramas/* /drama-platform-moved 301
+/episode /drama-platform-moved 301
+/episode/* /drama-platform-moved 301
+/episodes /drama-platform-moved 301
+/episodes/* /drama-platform-moved 301
+/episode-186 /drama-platform-moved 301
+/episode-187 /drama-platform-moved 301
+/episode-188 /drama-platform-moved 301
+/episode-189 /drama-platform-moved 301
+/episode-192 /drama-platform-moved 301
+/episode-193 /drama-platform-moved 301
+/episode-194 /drama-platform-moved 301
+/teskilat /drama-platform-moved 301
+/teskilat/* /drama-platform-moved 301
+/teskilat-urdu /drama-platform-moved 301
+/teskilat-urdu/* /drama-platform-moved 301
+/mehmed /drama-platform-moved 301
+/mehmed/* /drama-platform-moved 301
+/mehmed-fetihler-sultani /drama-platform-moved 301
+/mehmed-fetihler-sultani/* /drama-platform-moved 301
+/gunesin-dogdugu-yer /drama-platform-moved 301
+/gunesin-dogdugu-yer/* /drama-platform-moved 301
+/yeralti /drama-platform-moved 301
+/yeralti/* /drama-platform-moved 301
+/turkish-drama /drama-platform-moved 301
+/turkish-drama/* /drama-platform-moved 301
+/watch /drama-platform-moved 301
+/watch/* /drama-platform-moved 301
+/membership /drama-platform-moved 301
+/membership/* /drama-platform-moved 301
+/memberships /drama-platform-moved 301
+/memberships/* /drama-platform-moved 301
+/account /drama-platform-moved 301
+/account/* /drama-platform-moved 301
+/admin/memberships /drama-platform-moved 301
+/admin/memberships/* /drama-platform-moved 301
+/admin/automation /drama-platform-moved 301
+/admin/automation/* /drama-platform-moved 301
 
-# Partner & User Referral Links (/membership/:partnerName) open Membership Page with 200 OK
-/membership/* /membership/index.html 200
-/account/* /account/index.html 200
+# Migration & Agency Portal Routes
+/drama-platform-moved /drama-platform-moved/index.html 200
 /admin/* /index.html 200
+/flow/* /index.html 200
 
-# SPA Fallback for all dynamic client routes
+# SPA Fallback for dynamic client routes
 /* /index.html 200
